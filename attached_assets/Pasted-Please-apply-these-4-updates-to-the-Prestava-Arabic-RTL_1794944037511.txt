@@ -1,0 +1,19 @@
+Please apply these 4 updates to the Prestava (بريستافا) Arabic RTL e-commerce store:
+
+1. Fix CliQ (كليك) Payment Method:
+- Ensure CliQ works smoothly at checkout alongside Cash on Delivery (COD).
+- When the customer selects CliQ, clearly display the store's CliQ Alias, Account Name, and Phone Number (configured in /admin) with a prominent one-click "نسخ" (Copy) button and a "تم النسخ" confirmation badge.
+- Allow the customer to optionally enter the sender name or transfer reference and submit the order cleanly without errors.
+
+2. Direct Mobile Studio Image Upload in /admin:
+- Update the product image upload input in /admin to accept all image formats from mobile galleries (accept="image/*").
+- Add automatic client-side image compression and conversion using HTML5 Canvas before uploading: automatically resize large photos (max width 1200px) and convert any format (including iPhone HEIC/PNG/large JPG) into a lightweight JPEG/WebP under 1MB so phone gallery photos upload directly without format or 5MB size errors.
+
+3. Instant WhatsApp Business Order Notification:
+- Use the store owner's WhatsApp Business number saved in /admin (format: 9627XXXXXXXX).
+- Immediately when a customer submits an order, save the order in the database and automatically open WhatsApp (https://wa.me/OWNER_WHATSAPP?text=...) with a well-formatted Arabic order summary containing: Order Number, Customer Name, Phone, City/Address in Jordan, Ordered Items & Quantities, Total in JOD (د.أ), and Payment Method (COD or CliQ).
+- Also show a prominent green button "إرسال تفاصيل الطلب عبر واتساب" on the Order Confirmation screen in case the mobile browser blocks automatic redirects.
+
+4. Shopping Cart (السلة) & Customer Order Tracking (تتبع الطلب):
+- Add a persistent Shopping Cart icon with a live item counter in the header and a slide-out Arabic RTL Cart drawer where customers can add multiple products, increase/decrease quantities, remove items, view the total in JOD (د.أ), and proceed to checkout.
+- Add a "تتبع طلبك" (Track Order) button in the top navigation bar and a dedicated tracking page where customers can enter their Order Number or Phone Number to see their live order status (قيد المراجعة، قيد التجهيز، تم الشحن، تم التوصيل) and order details, synced with the order status controls in /admin.
