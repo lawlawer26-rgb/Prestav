@@ -1,0 +1,29 @@
+Build a complete, fast, responsive Arabic (RTL) e-commerce web application for the brand "Prestava" (بريستافا), tailored for Jordan (currency: JOD / د.أ). Do NOT connect Stripe, PayPal, or any paid third-party payment integrations.
+
+1. Branding, Logo & Appearance:
+- Use the attached "Prestava" logo image in the header, hero banner, and favicon.
+- Style the site in clean Arabic RTL using royal blue (#0038A8) and white colors matching the logo.
+- Support a customizable website background image (uploaded from the Admin panel with adjustable dark overlay) or default clean gradient.
+- Display a responsive product grid showing product image, title, description, price in JOD, and an "اطلب الآن" button.
+- Include a floating WhatsApp contact button at the bottom corner linked directly to the store owner's mobile number configured in Admin settings.
+
+2. Checkout & 2 Payment Methods Only:
+- Clicking "اطلب الآن" opens a clean checkout modal asking for: Customer Name, Mobile Number, Delivery Address, Quantity, and Payment Method.
+- Support ONLY these 2 payment options:
+  a) الدفع عند الاستلام (Cash on Delivery): Confirms the order immediately with status "قيد التجهيز".
+  b) الدفع عبر كليك (CliQ): Shows the store owner's CliQ Alias and CliQ Phone Number (configured in Admin) with a copy button, requires the customer's sender Alias/Name, and allows uploading a screenshot of the CliQ transfer receipt (status: "بانتظار تأكيد كليك").
+
+3. Automatic WhatsApp Order Notification to Owner:
+- When a customer submits an order, save it to the database and immediately send a WhatsApp notification to the store owner's configured WhatsApp number containing:
+  - "طلب جديد من متجر Prestava"
+  - Product Name, Quantity, Total Price
+  - Payment Method (and receipt link if CliQ)
+  - Customer Name, Customer Phone, and Delivery Address
+- Implement automatic background sending using the free CallMeBot WhatsApp API (`CALLMEBOT_API_KEY` environment secret + the owner's WhatsApp number from database settings), AND also provide a one-click pre-filled WhatsApp confirmation redirect on the order success screen so it works immediately even before setting up the API key.
+
+4. Password-Protected Admin Dashboard (/admin):
+- Protected by the `ADMIN_PASSWORD` secret.
+- Store Settings: Input fields to set/update the Store Owner's WhatsApp Mobile Number (used for both the floating chat button and order alerts) and CliQ Alias/Phone.
+- Products Manager: Add new products (with image upload, title, description, price in JOD), edit, or delete products.
+- Appearance Settings: Upload/change the website background image and adjust overlay darkness.
+- Orders Dashboard: View all orders, inspect CliQ transfer receipts, and update order status (بانتظار تأكيد كليك / قيد التجهيز / تم التوصيل).
